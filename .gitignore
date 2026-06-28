@@ -1,0 +1,14 @@
+# OS system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE and AI agent directories
+.gemini/
+.agents/
+.vscode/
+
+# Local backup or temp directories
+node_modules/
+dist/
+.env

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kéo Búa Lá - Trò Chơi Giải Trí</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div>
+            <h1>✊ KÉO BÚA LÁ ✌️</h1>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">Trò chơi giải trí & Thử thách cùng máy tính</p>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Người Chơi</a>
+            <a href="admin.html" target="_blank">Trang Admin ⚙️</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Khu vực chơi game -->
+        <section class="card">
+            <h2 class="card-title">
+                <span>🎮 Đấu trường Kéo Búa Lá</span>
+                <span style="font-size: 0.85rem; color: var(--text-secondary); font-weight: normal;">Phí: 20K / ván (Thắng x2)</span>
+            </h2>
+
+            <div class="game-area">
+                <!-- Sân đấu mô phỏng lựa chọn -->
+                <div class="arena">
+                    <div class="arena-slot">
+                        <div class="arena-label">Bạn</div>
+                        <div id="player-visual" class="arena-visual">❔</div>
+                    </div>
+                    <div class="vs-divider">VS</div>
+                    <div class="arena-slot">
+                        <div class="arena-label">Máy Tính</div>
+                        <div id="computer-visual" class="arena-visual">❔</div>
+                    </div>
+                </div>
+
+                <!-- Kết quả thông báo -->
+                <div id="result-banner" class="result-banner">
+                    BẮT ĐẦU CHỌN NÀO!
+                </div>
+
+                <!-- Các nút chọn của người dùng -->
+                <div>
+                    <p style="text-align: center; color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Chọn thế võ của bạn:</p>
+                    <div class="game-choices">
+                        <button class="choice-btn" data-choice="bua">
+                            <span>✊</span>
+                            <label>Búa</label>
+                        </button>
+                        <button class="choice-btn" data-choice="keo">
+                            <span>✌️</span>
+                            <label>Kéo</label>
+                        </button>
+                        <button class="choice-btn" data-choice="la">
+                            <span>✋</span>
+                            <label>Lá (Bao)</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Khu vực tài khoản và nạp tiền -->
+        <aside style="display: flex; flex-direction: column; gap: 2rem;">
+            <!-- Số dư -->
+            <div class="card balance-card">
+                <h2 class="card-title">💳 Ví Tài Khoản</h2>
+                <div style="color: var(--text-secondary); font-size: 0.85rem;">SỐ DƯ HIỆN TẠI</div>
+                <div id="user-balance" class="balance-amount">0 ₫</div>
+                <div class="limit-badge">Hạn mức nạp: 1.000.000 ₫ / ngày</div>
+            </div>
+
+            <!-- Form nạp tiền -->
+            <div class="card">
+                <h2 class="card-title">💰 Nạp Tiền Vào Ví</h2>
+                <form id="deposit-form" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label for="deposit-amount">Số tiền nạp (VNĐ)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="deposit-amount" placeholder="Ví dụ: 100000" min="1000" max="1000000" required>
+                            <span class="input-suffix">đ</span>
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                            Tối thiểu: 1.000 ₫. Tối đa 1.000.000 ₫/ngày.
+                        </p>
+                    </div>
+                    <button type="submit" class="btn">Gửi yêu cầu nạp</button>
+                </form>
+            </div>
+
+            <!-- Lịch sử nạp gần đây -->
+            <div class="card" style="flex-grow: 1;">
+                <h2 class="card-title" style="font-size: 1.1rem;">📝 Yêu cầu nạp gần đây</h2>
+                <div class="table-container">
+                    <table id="deposit-history-table">
+                        <thead>
+                            <tr>
+                                <th>Số tiền</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="deposit-history-body">
+                            <tr>
+                                <td colspan="2" class="empty-msg">Chưa có yêu cầu nào</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Nơi chứa thông báo Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/shared.js"></script>
+    <script src="js/user.js"></script>
+</body>
+</html>
